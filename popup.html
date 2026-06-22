@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="popup.css">
+</head>
+
+<body class="light">
+
+	<!-- ==============================
+    BARRA SUPERIOR
+    Reutilizada de timer.html / topBar
+	============================== -->
+	<div class="topBar">
+		<span class="appName">Nap<span class="accent">Guard</span></span>
+		<div style="display:flex;gap:6px;align-items:center;">
+			<!-- BTN SKIP — solo para testing, se elimina después -->
+			<button id="btnSkip" style="background:red;color:white;border:none;border-radius:7px;font-family:'Press Start 2P',monospace;font-size:7px;padding:6px 8px;cursor:pointer;">SKIP</button>
+			<button id="btnModo" title="Cambiar modo">
+				<span id="iconoModo">🌙</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- ==============================
+    VISTA 1: SETTINGS
+    Sliders reutilizados de timer.html
+	============================== -->
+	<div id="vistaSettings">
+		<div class="settingsBody">
+
+			<!-- Total calculado — reutilizado de timer.html .totalBox -->
+			<div class="totalBox">
+				<p class="totalLabel">SESIÓN TOTAL</p>
+				<p class="totalVal" id="totalSesion">—</p>
+			</div>
+
+			<!-- Tiempos — misma estructura paramBlock de timer.html -->
+			<p class="sectionTitle">// TIEMPOS //</p>
+
+			<div class="paramBlock">
+				<div class="paramRow">
+					<span class="paramName">CONCENTRACIÓN</span>
+					<input type="number" class="paramVal" id="valConcentracion" value="25" min="1" max="120">
+				</div>
+				<input type="range" id="sliderConcentracion" min="1" max="120" value="25" step="1">
+			</div>
+
+			<div class="paramBlock">
+				<div class="paramRow">
+					<span class="paramName">DESCANSO</span>
+					<input type="number" class="paramVal" id="valDescanso" value="5" min="1" max="60">
+				</div>
+				<input type="range" id="sliderDescanso" min="1" max="60" value="5" step="1">
+			</div>
+
+			<div class="paramBlock">
+				<div class="paramRow">
+					<span class="paramName">CICLOS</span>
+					<input type="number" class="paramVal" id="valCiclos" value="2" min="1" max="10">
+				</div>
+				<input type="range" id="sliderCiclos" min="1" max="10" value="2" step="1">
+			</div>
+
+			<!-- Diseño de descanso — tabs reutilizados de timer.html -->
+			<p class="sectionTitle">// DISEÑO DE DESCANSO //</p>
+
+			<div class="tabsRow">
+				<button class="tabBtn active" id="tabImagenes">Imágenes</button>
+				<button class="tabBtn" id="tabGif">GIF</button>
+			</div>
+
+			<!-- TAB: Imágenes — categorías de timer.html -->
+			<div id="panelImagenes" class="tabPanel">
+
+				<!-- Vista A: categorías -->
+				<div id="vistaCategorias">
+					<div class="categoriaOpt" data-categoria="animales">
+						<span>🐾</span>
+						<span>Animales</span>
+						<span>›</span>
+					</div>
+					<div class="categoriaOpt" data-categoria="anime">
+						<span>⭐</span>
+						<span>Anime</span>
+						<span>›</span>
+					</div>
+					<div class="categoriaOpt" data-categoria="futbol">
+						<span>⚽</span>
+						<span>Fútbol</span>
+						<span>›</span>
+					</div>
+				</div>
+
+				<!-- Vista B: imágenes de la categoría -->
+				<div id="vistaImagenesCat" class="oculto">
+					<div class="contenidoHeader">
+						<button id="btnVolverCategorias">←</button>
+						<span id="tituloCat">Animales</span>
+					</div>
+					<div class="imagenesGrid" id="imagenesGrid"></div>
+				</div>
+
+			</div>
+
+			<!-- TAB: GIF — buscador reutilizado de timer.html panelGif -->
+			<div id="panelGif" class="tabPanel oculto">
+				<div class="gifSearchWrap">
+					<span>🔍</span>
+					<input type="text" id="inputBuscarGif" placeholder="Buscar GIF...">
+				</div>
+				<div class="gifTabs">
+					<button class="gifTabBtn active" id="btnTabGif">GIFs</button>
+					<button class="gifTabBtn" id="btnTabSticker">Stickers</button>
+				</div>
+				<div class="gifGrid" id="gifGrid">
+					<div class="gifPlaceholder">
+						<span>🔍</span>
+						<span>Escribe algo para buscar</span>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Botón empezar — reutilizado de timer.html .btnMainStart -->
+		<div class="btnMainStart">
+			<button id="btnOpciones" title="Configuración del blocker">⚙</button>
+			<button id="btnEmpezar">EMPEZAR ▶</button>
+		</div>
+	</div>
+
+	<!-- ==============================
+    VISTA 1.5: CONFIGURACIÓN DEL BLOCKER
+    Igual que timer.html vistaConfig pero sin preview,
+    sin posición de imagen, sin pantalla completa, sin tabs.
+    Solo: Fondo + Movimiento
+	============================== -->
+	<div id="vistaConfig" class="oculto">
+
+		<div class="topBar">
+			<button id="btnVolverConfig">←</button>
+			<span class="appName">Confi<span class="accent">g</span></span>
+			<div style="width:28px;"></div>
+		</div>
+
+		<div class="settingsBody">
+
+			<!-- SECCIÓN: Fondo -->
+			<p class="sectionTitle">// FONDO //</p>
+
+			<div class="paramBlock">
+				<div class="paramRow">
+					<span class="paramName">COLOR</span>
+					<input type="color" id="colorFondo" value="#000000">
+				</div>
+			</div>
+
+			<div class="paramBlock">
+				<div class="paramRow">
+					<span class="paramName">OPACIDAD</span>
+					<span class="paramVal" id="valDifuminado">75%</span>
+				</div>
+				<input type="range" id="sliderDifuminado" min="0" max="100" value="75" step="1">
+			</div>
+
+			<!-- SECCIÓN: Movimiento — igual que timer.html -->
+			<p class="sectionTitle">// MOVIMIENTO //</p>
+
+			<div class="movimientoOpts">
+				<div class="movimientoOpt selected" data-mov="ninguno">
+					<span>🚫</span>
+					<span>Ninguno</span>
+				</div>
+				<div class="movimientoOpt" data-mov="ltr">
+					<span>→</span>
+					<span>← →</span>
+				</div>
+				<div class="movimientoOpt" data-mov="rtl">
+					<span>←</span>
+					<span>→ ←</span>
+				</div>
+			</div>
+
+			<!-- Mini opciones de movimiento — ocultas hasta elegir ltr o rtl -->
+			<div id="movimientoOpciones" class="oculto">
+
+				<div class="movimientoTipos">
+					<div class="movimientoTipo selected" data-tipo="atravesar">
+						<span>↪</span>
+						<span>Atravesar</span>
+					</div>
+					<div class="movimientoTipo" data-tipo="idaVuelta">
+						<span>↔</span>
+						<span>Ida y vuelta</span>
+					</div>
+				</div>
+
+				<div class="paramBlock">
+					<div class="paramRow">
+						<span class="paramName">VELOCIDAD</span>
+						<span class="paramVal" id="valVelocidad">5</span>
+					</div>
+					<input type="range" id="sliderVelocidad" min="1" max="10" value="5" step="1">
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Botones Cancelar / Aceptar -->
+		<div class="configBotones">
+			<button id="btnCancelarConfig">CANCELAR</button>
+			<button id="btnAceptarConfig">ACEPTAR</button>
+		</div>
+
+	</div>
+
+	<!-- ==============================
+    VISTA 2: TIMER ACTIVO
+    Reutilizado de timer.html vistaTimer
+	============================== -->
+	<div id="vistaTimer" class="oculto">
+		<div class="timerBody">
+
+			<!-- Badge estado — reutilizado de timer.html .estadoBadge -->
+			<span id="estadoActual" class="estadoBadge">Concentración</span>
+
+			<!-- Reloj circular — SVG reutilizado de timer.html -->
+			<div class="clockWrap">
+				<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+					<circle class="ringBg" cx="90" cy="90" r="80" />
+					<circle class="ringProgress" id="ringProgress" cx="90" cy="90" r="80" />
+				</svg>
+				<div class="clockDot"></div>
+			</div>
+
+			<!-- Ciclos — cuadraditos de timer.html -->
+			<div class="ciclosRow" id="ciclosRow"></div>
+
+			<!-- Sesión total -->
+			<div class="sesionTag" id="sesionTag">—</div>
+
+			<!-- Controles -->
+			<div class="controlesRow">
+				<button id="btnIniciarPausar">▶ INICIAR</button>
+				<button id="btnVolver">VOLVER</button>
+			</div>
+
+		</div>
+	</div>
+
+	<script src="popup.js"></script>
+</body>
+
+</html>

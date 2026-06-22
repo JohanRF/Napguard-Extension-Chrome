@@ -1,0 +1,769 @@
+/* ==============================
+   FUENTES
+============================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ==============================
+   VARIABLES — reutilizadas de timer.css
+============================== */
+:root {
+	--bg: #f5ede0;
+	--bgSecundario: #e8d5b7;
+	--borde: #d4b896;
+	--texto: #5a3e28;
+	--textoSecundario: #8a6a4a;
+	--acento: #c0623a;
+	--acentoOscuro: #8a3a20;
+	--sliderTrack: #a08060;
+}
+
+body.dark {
+	--bg: #1e1a14;
+	--bgSecundario: #2a2318;
+	--borde: #3a3020;
+	--texto: #c4a070;
+	--textoSecundario: #7a6040;
+	--acento: #e0824a;
+	--acentoOscuro: #b05a28;
+	--sliderTrack: #5a4030;
+}
+
+/* ==============================
+   RESET Y BASE — de timer.css
+============================== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Press Start 2P', monospace;
+	background: var(--bg);
+	color: var(--texto);
+	transition: background 0.3s, color 0.3s;
+	width: 320px;
+	min-height: 200px;
+}
+
+.oculto {
+	display: none !important;
+}
+
+.accent {
+	color: var(--acento);
+}
+
+/* ==============================
+   BARRA SUPERIOR — de timer.css .topBar
+============================== */
+.topBar {
+	background: var(--bgSecundario);
+	border-bottom: 2px solid var(--borde);
+	padding: 8px 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	transition: background 0.3s, border-color 0.3s;
+}
+
+.appName {
+	font-size: 9px;
+	color: var(--texto);
+}
+
+.topBar button {
+	width: 28px;
+	height: 28px;
+	background: var(--borde);
+	border: 1.5px solid var(--acentoOscuro);
+	border-radius: 6px;
+	color: var(--texto);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	transition: background 0.2s;
+}
+
+/* ==============================
+   SETTINGS BODY — de timer.css .settingsBody
+============================== */
+.settingsBody {
+	padding: 12px 12px 80px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 420px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+/* Scrollbar — de timer.css */
+.settingsBody::-webkit-scrollbar {
+	width: 4px;
+}
+
+.settingsBody::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.settingsBody::-webkit-scrollbar-thumb {
+	background: var(--borde);
+	border-radius: 99px;
+}
+
+.settingsBody::-webkit-scrollbar-thumb:hover {
+	background: var(--acento);
+}
+
+/* ==============================
+   SECCIÓN TÍTULOS — de timer.css .sectionTitle
+============================== */
+.sectionTitle {
+	font-size: 7px;
+	color: var(--textoSecundario);
+	letter-spacing: 0.1em;
+	margin: 8px 0 6px;
+}
+
+/* ==============================
+   TOTAL BOX — de timer.css .totalBox
+============================== */
+.totalBox {
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 8px;
+	padding: 8px 12px;
+	text-align: center;
+	margin: 8px 0;
+}
+
+.totalLabel {
+	font-size: 6px;
+	color: var(--textoSecundario);
+	margin-bottom: 4px;
+}
+
+.totalVal {
+	font-size: 9px;
+	color: var(--acento);
+}
+
+/* ==============================
+   PARÁMETROS Y SLIDERS — de timer.css
+============================== */
+.paramBlock {
+	margin-bottom: 12px;
+}
+
+.paramRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+	gap: 16px;
+}
+
+.paramName {
+	font-size: 7px;
+	color: var(--texto);
+}
+
+.paramVal {
+	font-size: 8px;
+	color: var(--acento);
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 4px;
+	padding: 2px 6px;
+	width: 52px;
+	text-align: center;
+	font-family: 'Press Start 2P', monospace;
+}
+
+input[type="range"] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 4px;
+	background: var(--sliderTrack);
+	border-radius: 2px;
+	border: 1px solid var(--acentoOscuro);
+	outline: none;
+	cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 14px;
+	height: 14px;
+	background: var(--acento);
+	border: 2px solid var(--acentoOscuro);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+/* ==============================
+   TABS — de timer.css .tabsRow / .tabBtn
+============================== */
+.tabsRow {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.tabBtn {
+	flex: 1;
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 8px;
+	color: var(--textoSecundario);
+	font-family: 'Press Start 2P', monospace;
+	font-size: 7px;
+	padding: 8px 4px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.tabBtn.active {
+	background: var(--acento);
+	border-color: var(--acentoOscuro);
+	color: #fff;
+}
+
+.tabPanel {
+	margin-bottom: 10px;
+}
+
+/* ==============================
+   CATEGORÍAS — de timer.css .categoriaOpt
+============================== */
+.categoriaOpt {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 8px;
+	margin-bottom: 6px;
+	cursor: pointer;
+	transition: border-color 0.2s;
+	font-size: 7px;
+}
+
+.categoriaOpt:hover {
+	border-color: var(--acento);
+}
+
+.categoriaOpt span:first-child {
+	font-size: 14px;
+	width: 20px;
+	text-align: center;
+}
+
+.categoriaOpt span:nth-child(2) {
+	flex: 1;
+}
+
+.categoriaOpt span:last-child {
+	color: var(--textoSecundario);
+}
+
+/* ==============================
+   HEADER CATEGORÍA — de timer.css .contenidoHeader
+============================== */
+.contenidoHeader {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.contenidoHeader button {
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 6px;
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: var(--texto);
+	font-size: 14px;
+	font-family: 'Press Start 2P', monospace;
+}
+
+#tituloCat {
+	font-size: 8px;
+	color: var(--texto);
+}
+
+/* ==============================
+   GRID IMÁGENES — de timer.css .imagenesGrid
+============================== */
+.imagenesGrid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+}
+
+.imagenOpt {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	padding: 6px;
+	border-radius: 10px;
+	border: 1.5px solid transparent;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.imagenOpt img {
+	width: 100%;
+	height: 55px;
+	object-fit: contain;
+	border-radius: 8px;
+}
+
+.imagenOpt span {
+	font-size: 6px;
+	color: var(--texto);
+	font-family: 'Press Start 2P', monospace;
+}
+
+.imagenOpt:hover {
+	background: var(--bgSecundario);
+	border-color: var(--borde);
+}
+
+.imagenOpt.selected {
+	border-color: var(--acento);
+	background: var(--bgSecundario);
+}
+
+/* ==============================
+   GIF — de timer.css .gifSearchWrap / .gifGrid
+============================== */
+.gifSearchWrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin-bottom: 8px;
+}
+
+.gifSearchWrap span {
+	color: var(--textoSecundario);
+	font-size: 13px;
+}
+
+#inputBuscarGif {
+	background: transparent;
+	border: none;
+	outline: none;
+	font-family: 'Press Start 2P', monospace;
+	font-size: 7px;
+	color: var(--texto);
+	width: 100%;
+}
+
+#inputBuscarGif::placeholder {
+	color: var(--textoSecundario);
+}
+
+.gifTabs {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.gifTabBtn {
+	flex: 1;
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 6px;
+	color: var(--textoSecundario);
+	font-family: 'Press Start 2P', monospace;
+	font-size: 6px;
+	padding: 6px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.gifTabBtn.active {
+	background: var(--acento);
+	border-color: var(--acentoOscuro);
+	color: #fff;
+}
+
+.gifGrid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+	max-height: 180px;
+	overflow-y: auto;
+}
+
+.gifGrid::-webkit-scrollbar {
+	width: 4px;
+}
+
+.gifGrid::-webkit-scrollbar-thumb {
+	background: var(--borde);
+	border-radius: 99px;
+}
+
+.gifItem {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 6px;
+	cursor: pointer;
+	border: 1.5px solid transparent;
+	transition: border-color 0.2s;
+}
+
+.gifItem:hover {
+	border-color: var(--acento);
+}
+
+.gifItem.selected {
+	border-color: var(--acento);
+}
+
+.gifPlaceholder {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 1.5rem;
+	color: var(--textoSecundario);
+}
+
+.gifPlaceholder span:first-child {
+	font-size: 20px;
+}
+
+.gifPlaceholder span:last-child {
+	font-size: 7px;
+	font-family: 'Press Start 2P', monospace;
+	text-align: center;
+}
+
+/* ==============================
+   BTN EMPEZAR — de timer.css .btnMainStart / #btnEmpezar
+============================== */
+.btnMainStart {
+	position: sticky;
+	bottom: 0;
+	background: var(--bg);
+	padding: 10px 12px;
+	border-top: 1px solid var(--borde);
+}
+
+#btnEmpezar {
+	width: 100%;
+	background: var(--acento);
+	border: 2px solid var(--acentoOscuro);
+	border-radius: 8px;
+	color: #fff;
+	font-family: 'Press Start 2P', monospace;
+	font-size: 8px;
+	padding: 12px;
+	cursor: pointer;
+	letter-spacing: 0.1em;
+	transition: opacity 0.2s;
+}
+
+#btnEmpezar:hover {
+	opacity: 0.88;
+}
+
+/* ==============================
+   VISTA TIMER — de timer.css .timerBody
+============================== */
+.timerBody {
+	padding: 14px 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Badge estado — de timer.css .estadoBadge */
+.estadoBadge {
+	font-size: 7px;
+	padding: 4px 12px;
+	border-radius: 99px;
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	color: var(--texto);
+}
+
+/* Reloj circular — de timer.css .clockWrap */
+.clockWrap {
+	position: relative;
+	width: 140px;
+	height: 140px;
+}
+
+.clockWrap svg {
+	width: 140px;
+	height: 140px;
+	transform: rotate(-90deg);
+}
+
+.ringBg {
+	fill: none;
+	stroke: var(--borde);
+	stroke-width: 8;
+}
+
+.ringProgress {
+	fill: none;
+	stroke: var(--acento);
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dasharray: 502.6;
+	stroke-dashoffset: 502.6;
+	transition: stroke-dashoffset 0.5s ease;
+}
+
+.clockDot {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--acento);
+}
+
+/* Ciclos — de timer.css .ciclosRow / .cicloCuadrado */
+.ciclosRow {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.cicloCuadrado {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: var(--borde);
+	border: 1px solid var(--textoSecundario);
+}
+
+.cicloCuadrado.done {
+	background: var(--acento);
+	border-color: var(--acentoOscuro);
+}
+
+/* Sesión tag — de timer.css .sesionTag */
+.sesionTag {
+	font-size: 7px;
+	color: var(--textoSecundario);
+	background: var(--bgSecundario);
+	border: 1px solid var(--borde);
+	border-radius: 6px;
+	padding: 5px 10px;
+	text-align: center;
+}
+
+/* Controles — de timer.css .controlesRow */
+.controlesRow {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.controlesRow button {
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 7px;
+	color: var(--texto);
+	font-family: 'Press Start 2P', monospace;
+	font-size: 7px;
+	padding: 8px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	transition: background 0.2s;
+	width: 100%;
+}
+
+#btnIniciarPausar {
+	background: var(--acento);
+	border-color: var(--acentoOscuro);
+	color: #fff;
+}
+
+/* ==============================
+   BTN OPCIONES — ⚙ al lado de EMPEZAR
+   Copiado de timer.css #btnOpciones
+============================== */
+#btnOpciones {
+	background: var(--bgSecundario);
+	border: 2px solid var(--borde);
+	border-radius: 8px;
+	color: var(--texto);
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: border-color 0.2s, color 0.2s;
+}
+
+#btnOpciones:hover {
+	border-color: var(--acento);
+	color: var(--acento);
+}
+
+/* Ajusta el btnMainStart para alojar los dos botones */
+.btnMainStart {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+/* ==============================
+   MOVIMIENTO — opciones principales
+   Copiado de timer.css .movimientoOpts / .movimientoOpt
+============================== */
+.movimientoOpts {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.movimientoOpt {
+	flex: 1;
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 8px;
+	padding: 10px 6px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.movimientoOpt span:first-child {
+	font-size: 16px;
+}
+
+.movimientoOpt span:last-child {
+	font-size: 6px;
+	font-family: 'Press Start 2P', monospace;
+	color: var(--texto);
+}
+
+.movimientoOpt.selected {
+	border-color: var(--acento);
+	background: var(--acento);
+}
+
+.movimientoOpt.selected span {
+	color: #fff;
+}
+
+/* ==============================
+   MOVIMIENTO — tipos (atravesar / ida y vuelta)
+   Copiado de timer.css .movimientoTipos / .movimientoTipo
+============================== */
+.movimientoTipos {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 10px;
+	margin-top: 8px;
+}
+
+.movimientoTipo {
+	flex: 1;
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 8px;
+	padding: 10px 6px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.movimientoTipo span:first-child {
+	font-size: 16px;
+}
+
+.movimientoTipo span:last-child {
+	font-size: 6px;
+	font-family: 'Press Start 2P', monospace;
+	color: var(--texto);
+	text-align: center;
+}
+
+.movimientoTipo.selected {
+	border-color: var(--acento);
+	background: var(--acento);
+}
+
+.movimientoTipo.selected span {
+	color: #fff;
+}
+
+/* ==============================
+   CONFIG — botones Cancelar / Aceptar
+   Copiado de timer.css .configBotones
+============================== */
+.configBotones {
+	display: flex;
+	gap: 8px;
+	padding: 10px 12px;
+	border-top: 1px solid var(--borde);
+	background: var(--bg);
+}
+
+#btnCancelarConfig {
+	flex: 1;
+	background: var(--bgSecundario);
+	border: 1.5px solid var(--borde);
+	border-radius: 8px;
+	color: var(--texto);
+	font-family: 'Press Start 2P', monospace;
+	font-size: 7px;
+	padding: 10px;
+	cursor: pointer;
+}
+
+#btnAceptarConfig {
+	flex: 1;
+	background: var(--acento);
+	border: 2px solid var(--acentoOscuro);
+	border-radius: 8px;
+	color: #fff;
+	font-family: 'Press Start 2P', monospace;
+	font-size: 7px;
+	padding: 10px;
+	cursor: pointer;
+}

@@ -1,0 +1,99 @@
+/* ==============================
+	RESET BASE
+	Reutilizado de blocker.css
+============================== */
+#ng-blocker * {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* ==============================
+	BLOCKER PRINCIPAL
+	Reutilizado de blocker.css body
+	Diferencia: position fixed en vez de 100vw/100vh del body
+	porque aquí inyectamos sobre la página, no somos el body
+============================== */
+#ng-blocker {
+	position: fixed;
+	inset: 0;
+	/* Mismo fondo semitransparente de blocker.css */
+	background: rgba(0, 0, 0, 0.85);
+	z-index: 2147483647;
+	/* máximo posible — encima de todo */
+	display: none;
+	align-items: center;
+	justify-content: center;
+	/* Mismo cursor de blocker.css */
+	cursor: not-allowed;
+	user-select: none;
+	pointer-events: all;
+	font-family: 'Press Start 2P', monospace;
+}
+
+/* Activo — se muestra cuando estado = 'descanso' */
+#ng-blocker.visible {
+	display: flex;
+}
+
+/* ==============================
+	CONTENEDOR CENTRAL
+	Reutilizado de blocker.css .blockerCenter
+============================== */
+#ng-blocker .blockerCenter {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ==============================
+	IMAGEN DEL ANIMAL
+	Reutilizado de blocker.css .animalImg
+============================== */
+#ng-blocker .animalImg {
+	max-width: 35vw;
+	max-height: 35vw;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+}
+
+/* ==============================
+	TIEMPO DE DESCANSO
+	Reutilizado de blocker.css .tiempoDescanso
+============================== */
+#ng-blocker .tiempoDescanso {
+	position: fixed;
+	top: 10%;
+	left: 50%;
+	transform: translateX(-50%);
+	font-family: 'Press Start 2P', monospace;
+	font-size: 64px;
+	color: #ffffff;
+	text-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(192, 98, 58, 0.4);
+	letter-spacing: 4px;
+	z-index: 2147483647;
+	white-space: nowrap;
+}
+
+/* ==============================
+	NOMBRE APP — logo pequeño
+	NUEVO — no existe en blocker.css
+	Indica que es NapGuard quien bloquea
+============================== */
+#ng-blocker .blockerLogo {
+	position: fixed;
+	top: 16px;
+	left: 20px;
+	font-family: 'Press Start 2P', monospace;
+	font-size: 10px;
+	color: rgba(255, 255, 255, 0.35);
+	letter-spacing: 1px;
+	z-index: 2147483647;
+}
+
+#ng-blocker .blockerLogo span {
+	color: rgba(192, 98, 58, 0.7);
+}

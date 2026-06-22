@@ -1,0 +1,31 @@
+{
+	"manifest_version": 3,
+	"name": "NapGuard",
+	"version": "1.0",
+	"description": "Bloquea pestañas durante tu descanso",
+	"permissions": ["storage", "tabs", "alarms", "scripting"],
+	"host_permissions": ["<all_urls>"],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"content_scripts": [
+		{
+		"matches": ["<all_urls>"],
+		"js": ["content.js"],
+		"css": ["content.css"],
+		"run_at": "document_end"
+		}
+	],
+	"action": {
+		"default_popup": "popup.html"
+	},
+	"icons": {
+		"128": "napguard.ico"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["images/*", "images/animales/*", "images/anime/*", "images/futbol/*"],
+			"matches": ["<all_urls>"]
+		}
+	]
+}
