@@ -60,6 +60,7 @@ const imagenesPorCategoria = {
 		{ nombre: "Neymar", archivo: "images/futbol/neymarJr.png" },
 		{ nombre: "Maradona", archivo: "images/futbol/maradona.png" },
 		{ nombre: "Pelé", archivo: "images/futbol/pele.webp" },
+		{ nombre: "Johan", archivo: "images/futbol/johan.webp" },
 	],
 };
 

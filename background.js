@@ -265,7 +265,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 			segundosTotales:   0,
 			tiempoFin:         null,
 		})
+		// Notifica dos veces con pequeño delay para asegurar que llegue
+		// a tabs que puedan estar en medio de una carga
 		notificarTabs({ estado: 'inactivo' })
+		setTimeout(() => notificarTabs({ estado: 'inactivo' }), 400)
 		sendResponse({ ok: true })
 	}
 
@@ -277,7 +280,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 		detenerTick()
 		chrome.storage.local.get(
 			['descanso', 'personaje', 'configBlocker',
-			 'cicloActual', 'ciclosTotales', 'concentracion'],
+			'cicloActual', 'ciclosTotales', 'concentracion'],
 			(data) => {
 				// Usa los valores del storage — si el popup los guardó ya están ahí.
 				// Si no se configuró nada, usa los defaults del onInstalled.
@@ -364,34 +367,6 @@ function desactivarBlockerRemoto() {
 	const b = document.getElementById('ng-blocker')
 	if (b) b.classList.remove('visible')
 }
-
-// ==============================
-// NUEVA TAB DURANTE DESCANSO — onCreated
-// Si el usuario abre una tab nueva con + mientras hay descanso activo,
-// espera a que cargue y le manda el estado con el tiempo restante exacto.
-// ==============================
-chrome.tabs.onCreated.addListener((tab) => {
-	chrome.storage.local.get(
-		['estado', 'segundosRestantes', 'personaje', 'configBlocker'],
-		(data) => {
-			if (data.estado !== 'descanso') return
-
-			// Espera a que la tab termine de cargar (status === 'complete')
-			const listener = (tabId, changeInfo) => {
-				if (tabId !== tab.id || changeInfo.status !== 'complete') return
-				chrome.tabs.onUpdated.removeListener(listener)
-
-				chrome.tabs.sendMessage(tab.id, {
-					estado:           'descanso',
-					personaje:        data.personaje,
-					segundosDescanso: data.segundosRestantes, // tiempo ya sincronizado
-					configBlocker:    data.configBlocker,
-				}).catch(() => {})
-			}
-			chrome.tabs.onUpdated.addListener(listener)
-		}
-	)
-})
 
 // ==============================
 // TAB DORMIDA REACTIVADA — onActivated

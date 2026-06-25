@@ -17,14 +17,45 @@
 		}
 	],
 	"action": {
-		"default_popup": "popup.html"
+		"default_popup": "popup.html",
+		"default_icon": {
+			"16":  "images/favicon-16x16.png",
+			"48":  "images/favicon-48x48.png",
+			"128": "images/favicon-128x128.png"
+		}
 	},
 	"icons": {
-		"128": "napguard.ico"
+		"16":  "images/favicon-16x16.png",
+		"48":  "images/favicon-48x48.png",
+		"128": "images/favicon-128x128.png"
 	},
 	"web_accessible_resources": [
 		{
-			"resources": ["images/*", "images/animales/*", "images/anime/*", "images/futbol/*"],
+			"resources": [
+				"images/animales/gato.png",
+				"images/animales/perro.png",
+				"images/animales/capibara.png",
+				"images/animales/conejo.png",
+				"images/animales/pato.png",
+				"images/animales/castor.png",
+				"images/anime/goku.webp",
+				"images/anime/luffy.webp",
+				"images/anime/naruto.webp",
+				"images/anime/itadori.webp",
+				"images/anime/izuku.png",
+				"images/anime/ichigo.webp",
+				"images/futbol/messi.png",
+				"images/futbol/cristiano.png",
+				"images/futbol/neymarJr.png",
+				"images/futbol/maradona.png",
+				"images/futbol/pele.webp",
+				"images/futbol/johan.webp",
+				"images/backthefuture.gif",
+				"images/napguard.ico",
+				"images/favicon-16x16.png",
+				"images/favicon-48x48.png",
+				"images/favicon-128x128.png"
+			],
 			"matches": ["<all_urls>"]
 		}
 	]

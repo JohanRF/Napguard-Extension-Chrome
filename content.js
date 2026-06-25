@@ -240,19 +240,25 @@ function iniciarObserverMedia() {
 	if (mediaObserver) mediaObserver.disconnect()
 
 	mediaObserver = new MutationObserver(() => {
-		// Solo actúa si el blocker está visible
 		if (!blocker.classList.contains('visible')) return
-
 		document.querySelectorAll('video, audio').forEach((el) => {
 			if (!el.paused) el.pause()
 		})
 	})
 
+	// Observa solo atributos de video/audio, no todo el DOM
+	// Evita miles de callbacks por segundo en SPAs como YouTube
+	document.querySelectorAll('video, audio').forEach((el) => {
+		mediaObserver.observe(el, {
+			attributes: true,
+			attributeFilter: ['paused'],
+		})
+	})
+
+	// También observa si se agregan nuevos elementos video/audio al DOM
 	mediaObserver.observe(document.documentElement, {
 		childList: true,
 		subtree:   true,
-		attributes: true,
-		attributeFilter: ['src', 'paused'],
 	})
 }
 
@@ -279,9 +285,18 @@ function actualizarTiempo(el, segundos) {
 // ==============================
 document.addEventListener('keydown', (e) => {
 	if (e.key === 'Escape' && blocker.classList.contains('visible')) {
-		// Avisa al background para que detenga el descanso en todas las tabs
-		chrome.runtime.sendMessage({ tipo: 'detener' })
-		// También desactiva localmente de inmediato para respuesta instantánea
+		// Desactiva localmente de inmediato para respuesta instantánea
 		desactivarBlocker()
+		// Avisa al background para que detenga el timer y notifique todas las tabs
+		// Usa un pequeño retry por si el service worker estaba dormido
+		const mandarDetener = () => {
+			chrome.runtime.sendMessage({ tipo: 'detener' }).catch(() => {
+				// Si falló (SW dormido), intenta una vez más tras 300ms
+				setTimeout(() => {
+					chrome.runtime.sendMessage({ tipo: 'detener' }).catch(() => {})
+				}, 300)
+			})
+		}
+		mandarDetener()
 	}
 })
